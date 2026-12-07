@@ -530,19 +530,15 @@
       <div>
         <label for="category">📂 Categoria</label>
         <select id="category">
-          <option>Todas</option>
-          <option>Baixa Tensão</option>
-          <option>Qualidade &amp; Federação</option>
-          <option>Documentação &amp; Modelagem (pyRevit)</option>
-          <option>Catenária &amp; iSYSTRA</option>
+          <option value="Todas">Todas</option>
         </select>
       </div>
       <div>
         <label for="statusFilter">🏷️ Status</label>
         <select id="statusFilter">
-          <option>Todos</option>
-          <option>Ativo</option>
-          <option>Em Desenvolvimento</option>
+          <option value="Todos">Todos</option>
+          <option value="Ativo">Ativo</option>
+          <option value="Em Desenvolvimento">Em Desenvolvimento</option>
         </select>
       </div>
     </section>
@@ -663,7 +659,7 @@ const automacoes = [
     status: "Ativo",
     software: "Revit",
     escopo: "Projetos com escopo BIM para BT",
-    https://systragroup.sharepoint.com/:f:/r/sites/BIMSistemas/Documents%20partages/Geral/Automa%C3%A7%C3%B5es?d=wa506d57c360a42db920b54040f7b94e5&csf=1&web=1&e=ieaUEa: "https://systragroup.sharepoint.com/:f:/r/sites/BIMSistemas/Documents%20partages/Geral/Automa%C3%A7%C3%B5es?d=wa506d57c360a42db920b54040f7b94e5&csf=1&web=1&e=ieaUEa",
+    caminho: "https://systragroup.sharepoint.com/:f:/r/sites/BIMSistemas/Documents%20partages/Geral/Automa%C3%A7%C3%B5es?d=wa506d57c360a42db920b54040f7b94e5&csf=1&web=1&e=ieaUEa",
     descricao: "Calcula e representa graficamente a malha de área iluminada pelas luminárias posicionadas no ambiente, considerando obstáculos físicos a partir dos arquivos fotométricos IES do fabricante.",
     resumo: "Informar o diretório dos arquivos .IES dos fabricantes homologados no contrato e definir a altura do plano de trabalho.",
     naoMexer: [
@@ -999,10 +995,41 @@ const automacoes = [
 ];
 
 const coresCategoria = {
-  "Baixa Tensão": { fundo: "#FFF7ED", texto: "#9A3412", borda: "#FED7AA" },
-  "Qualidade & Federação": { fundo: "#F0FDF4", texto: "#166534", borda: "#BBF7D0" },
-  "Documentação & Modelagem (pyRevit)": { fundo: "#EFF6FF", texto: "#1E40AF", borda: "#BFDBFE" },
-  "Catenária & iSYSTRA": { fundo: "#FDF4FF", texto: "#6B21A8", borda: "#E9D5FF" }
+  "Baixa Tensão": {
+    fundo: "#FFF7ED",
+    texto: "#9A3412",
+    borda: "#FED7AA"
+  },
+  "Qualidade & Federação": {
+    fundo: "#F0FDF4",
+    texto: "#166534",
+    borda: "#BBF7D0"
+  },
+  "Documentação & Modelagem": {
+    fundo: "#EFF6FF",
+    texto: "#1E40AF",
+    borda: "#BFDBFE"
+  },
+  "Documentação & Modelagem (pyRevit)": {
+    fundo: "#EFF6FF",
+    texto: "#1E40AF",
+    borda: "#BFDBFE"
+  },
+  "Sistemas": {
+    fundo: "#FDF4FF",
+    texto: "#6B21A8",
+    borda: "#E9D5FF"
+  },
+  "Telecom": {
+    fundo: "#ECFEFF",
+    texto: "#155E75",
+    borda: "#A5F3FC"
+  },
+  "Catenária & iSYSTRA": {
+    fundo: "#FDF4FF",
+    texto: "#6B21A8",
+    borda: "#E9D5FF"
+  }
 };
 
 function escapeHTML(valor) {
@@ -1028,6 +1055,18 @@ function listaHTML(itens) {
 
 function caminhoEhLink(caminho) {
   return /^https?:\/\//i.test(caminho);
+}
+
+function preencherCategorias() {
+  const seletor = document.getElementById("category");
+  const categorias = [...new Set(automacoes.map(item => item.categoria))]
+    .sort((a, b) => a.localeCompare(b, "pt-BR"));
+
+  seletor.innerHTML =
+    '<option value="Todas">Todas</option>' +
+    categorias.map(categoria =>
+      `<option value="${escapeHTML(categoria)}">${escapeHTML(categoria)}</option>`
+    ).join("");
 }
 
 function renderizar() {
@@ -1059,10 +1098,13 @@ function renderizar() {
   });
 
   document.getElementById("total").textContent = filtradas.length;
+
   document.getElementById("active").textContent =
     filtradas.filter(item => item.status === "Ativo").length;
+
   document.getElementById("development").textContent =
     filtradas.filter(item => item.status === "Em Desenvolvimento").length;
+
   document.getElementById("fronts").textContent =
     new Set(filtradas.map(item => item.categoria)).size;
 
@@ -1087,7 +1129,12 @@ function renderizar() {
   }
 
   cards.innerHTML = filtradas.map(item => {
-    const cor = coresCategoria[item.categoria];
+    const cor = coresCategoria[item.categoria] || {
+      fundo: "#F8FAFC",
+      texto: "#334155",
+      borda: "#E2E8F0"
+    };
+
     const statusClass = item.status === "Ativo" ? "ativo" : "dev";
     const temLink = caminhoEhLink(item.caminho);
 
@@ -1209,6 +1256,7 @@ document.querySelectorAll(".tab").forEach(botao => {
   });
 });
 
+preencherCategorias();
 renderizar();
 </script>
 </body>
