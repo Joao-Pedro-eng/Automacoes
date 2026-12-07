@@ -1049,6 +1049,10 @@ function normalizar(texto) {
     .toLowerCase();
 }
 
+function chaveCategoria(texto) {
+  return normalizar(texto).replace(/\s+/g, " ").trim();
+}
+
 function listaHTML(itens) {
   return `<ul>${itens.map(item => `<li>${escapeHTML(item)}</li>`).join("")}</ul>`;
 }
@@ -1059,8 +1063,14 @@ function caminhoEhLink(caminho) {
 
 function preencherCategorias() {
   const seletor = document.getElementById("category");
-  const categorias = [...new Set(automacoes.map(item => item.categoria))]
-    .sort((a, b) => a.localeCompare(b, "pt-BR"));
+
+  const categorias = [
+    ...new Set(
+      automacoes
+        .map(item => String(item.categoria || "").trim())
+        .filter(Boolean)
+    )
+  ].sort((a, b) => a.localeCompare(b, "pt-BR"));
 
   seletor.innerHTML =
     '<option value="Todas">Todas</option>' +
@@ -1077,7 +1087,8 @@ function renderizar() {
 
   const filtradas = automacoes.filter(item => {
     const correspondeCategoria =
-      categoria === "Todas" || item.categoria === categoria;
+      categoria === "Todas" ||
+      chaveCategoria(item.categoria) === chaveCategoria(categoria);
 
     const correspondeStatus =
       status === "Todos" || item.status === status;
@@ -1106,9 +1117,10 @@ function renderizar() {
     filtradas.filter(item => item.status === "Em Desenvolvimento").length;
 
   document.getElementById("fronts").textContent =
-    new Set(filtradas.map(item => item.categoria)).size;
+    new Set(filtradas.map(item => chaveCategoria(item.categoria))).size;
 
   const filtros = [];
+
   if (busca) filtros.push(`🔍 "${escapeHTML(busca)}"`);
   if (categoria !== "Todas") filtros.push(`📂 ${escapeHTML(categoria)}`);
   if (status !== "Todos") filtros.push(`🏷️ ${escapeHTML(status)}`);
@@ -1237,6 +1249,7 @@ document.getElementById("cards").addEventListener("click", evento => {
   );
 
   detalhe.hidden = !detalhe.hidden;
+
   botaoDetalhe.textContent = detalhe.hidden
     ? "Ver Ficha Técnica & Inputs"
     : "Fechar Ficha Técnica";
