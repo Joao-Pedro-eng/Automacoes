@@ -7,280 +7,477 @@
 
   <style>
     :root {
-      --red:#C8102E; --red-dark:#9E0B23; --navy:#0F2537;
-      --page:#F3F5F8; --surface:#FFFFFF; --subtle:#F8FAFC;
-      --border:#E2E8F0; --text:#0F172A; --secondary:#334155;
-      --muted:#64748B; --green-bg:#DCFCE7; --green-text:#166534;
-      --yellow-bg:#FEF3C7; --yellow-text:#92400E;
-      --blue-bg:#EFF6FF; --blue-text:#1E40AF;
-      --shadow:0 1px 3px rgba(15,23,42,.06);
+      --red: #C8102E;
+      --red-dark: #9E0B23;
+      --navy: #0F2537;
+      --page: #F3F5F8;
+      --surface: #FFFFFF;
+      --subtle: #F8FAFC;
+      --border: #E2E8F0;
+      --text: #0F172A;
+      --secondary: #334155;
+      --muted: #64748B;
+      --green-bg: #DCFCE7;
+      --green-text: #166534;
+      --yellow-bg: #FEF3C7;
+      --yellow-text: #92400E;
+      --blue-bg: #EFF6FF;
+      --blue-text: #1E40AF;
+      --shadow: 0 1px 3px rgba(15, 23, 42, .06);
     }
 
-    * { box-sizing:border-box; margin:0; padding:0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-      background:var(--page); color:var(--text); line-height:1.5;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+        Helvetica, Arial, sans-serif;
+      background: var(--page);
+      color: var(--text);
+      line-height: 1.5;
     }
 
     .topbar {
-      background:var(--surface); border-top:4px solid var(--red);
-      border-bottom:1px solid var(--border); padding:16px 24px;
-      box-shadow:var(--shadow);
+      background: var(--surface);
+      border-top: 4px solid var(--red);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 24px;
+      box-shadow: var(--shadow);
     }
 
-    .topbar-inner, main { max-width:1400px; margin:0 auto; }
+    .topbar-inner, main {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
 
     .topbar-inner {
-      display:flex; justify-content:space-between; align-items:center;
-      flex-wrap:wrap; gap:14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
     }
 
-    .brand { display:flex; align-items:center; gap:14px; }
-
-    .logo {
-      color:var(--red); font-size:23px; font-weight:900;
-      letter-spacing:.05em; border:1px solid var(--border);
-      border-radius:8px; padding:5px 12px;
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
     }
 
-    h1 { font-size:18px; letter-spacing:-.02em; }
-    .subtitle { color:var(--muted); font-size:12px; }
+    .logo-img {
+      display: block;
+      width: 170px;
+      max-width: 30vw;
+      height: auto;
+      object-fit: contain;
+    }
+
+    h1 { font-size: 18px; letter-spacing: -.02em; }
+    .subtitle { color: var(--muted); font-size: 12px; }
 
     .lock-pill {
-      background:#FDF2F4; border:1px solid #F5C2CB; color:var(--red-dark);
-      border-radius:8px; padding:7px 12px; font-size:12px; font-weight:700;
+      background: #FDF2F4;
+      border: 1px solid #F5C2CB;
+      color: var(--red-dark);
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 700;
     }
 
-    main { padding:20px 24px 60px; }
+    main { padding: 20px 24px 60px; }
 
     .tabs {
-      display:flex; gap:8px; margin-bottom:18px;
-      border-bottom:1px solid var(--border);
+      display: flex;
+      gap: 8px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
     }
 
     .tab {
-      padding:10px 15px; border:0; border-bottom:3px solid transparent;
-      background:transparent; color:var(--muted); font:inherit;
-      font-size:13px; font-weight:700; cursor:pointer;
+      padding: 10px 15px;
+      border: 0;
+      border-bottom: 3px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
     }
 
-    .tab.active { color:var(--red); border-bottom-color:var(--red); }
-    .view[hidden] { display:none; }
+    .tab.active {
+      color: var(--red);
+      border-bottom-color: var(--red);
+    }
+
+    .view[hidden] { display: none; }
 
     .kpis {
-      display:grid; grid-template-columns:repeat(4,1fr);
-      gap:14px; margin-bottom:18px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 18px;
     }
 
-    .kpi,.filter-box,.gov-strip,.filter-info,.card,
-    .guide-intro,.step,.guide-block {
-      background:var(--surface); border:1px solid var(--border);
-      border-radius:10px; box-shadow:var(--shadow);
+    .kpi, .filter-box, .gov-strip, .filter-info, .card,
+    .guide-intro, .step, .guide-block {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      box-shadow: var(--shadow);
     }
 
     .kpi {
-      padding:14px 18px; display:flex;
-      justify-content:space-between; align-items:center;
+      padding: 14px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
     }
 
     .kpi-label {
-      display:block; color:var(--muted); font-size:11px;
-      font-weight:700; text-transform:uppercase; letter-spacing:.04em;
+      display: block;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .04em;
     }
 
-    .kpi strong { font-size:28px; }
+    .kpi strong { font-size: 28px; }
 
     .gov-strip {
-      border-left:4px solid var(--red); padding:13px 16px;
-      margin-bottom:16px; display:flex; justify-content:space-between;
-      align-items:center; flex-wrap:wrap; gap:12px;
-      color:var(--secondary); font-size:13px;
+      border-left: 4px solid var(--red);
+      padding: 13px 16px;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      color: var(--secondary);
+      font-size: 13px;
     }
 
-    .legend { display:flex; flex-wrap:wrap; gap:12px; font-size:12px; font-weight:700; }
-    .dot { display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:5px; }
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      margin-right: 5px;
+    }
 
     .filter-box {
-      padding:15px; margin-bottom:14px;
-      display:grid; grid-template-columns:2fr 1fr 1fr; gap:12px;
+      padding: 15px;
+      margin-bottom: 14px;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 12px;
     }
 
-    label { display:block; font-size:12px; font-weight:700; margin-bottom:5px; }
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
 
-    input,select {
-      width:100%; padding:10px 11px; border:1px solid #CBD5E1;
-      border-radius:7px; background:#fff; color:var(--text);
-      font:inherit; font-size:13px;
+    input, select {
+      width: 100%;
+      padding: 10px 11px;
+      border: 1px solid #CBD5E1;
+      border-radius: 7px;
+      background: #fff;
+      color: var(--text);
+      font: inherit;
+      font-size: 13px;
     }
 
     .filter-info {
-      padding:10px 15px; margin-bottom:16px;
-      font-size:13px; color:var(--secondary);
+      padding: 10px 15px;
+      margin-bottom: 16px;
+      font-size: 13px;
+      color: var(--secondary);
     }
 
-    .filter-info strong { color:var(--red); }
+    .filter-info strong { color: var(--red); }
 
     .cards {
-      display:grid; grid-template-columns:repeat(auto-fill,minmax(340px,1fr));
-      gap:18px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 18px;
     }
 
     .card {
-      overflow:hidden; display:flex; flex-direction:column;
-      transition:transform .18s,box-shadow .18s;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform .18s, box-shadow .18s;
     }
 
-    .card:hover { transform:translateY(-2px); box-shadow:0 6px 16px rgba(15,23,42,.08); }
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(15, 23, 42, .08);
+    }
 
     .card-head {
-      background:linear-gradient(135deg,#0F2537,#1E3A52);
-      padding:13px 16px; display:flex; justify-content:space-between;
-      align-items:center; gap:10px;
+      background: linear-gradient(135deg, #0F2537, #1E3A52);
+      padding: 13px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
     }
 
     .id {
-      color:var(--text); background:white; border-radius:6px;
-      padding:4px 9px; font:700 12px monospace;
+      color: var(--text);
+      background: white;
+      border-radius: 6px;
+      padding: 4px 9px;
+      font: 700 12px monospace;
     }
 
     .status {
-      border-radius:999px; padding:4px 10px;
-      font-size:11px; font-weight:700; white-space:nowrap;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
     }
 
-    .status.ativo { background:var(--green-bg); color:var(--green-text); }
-    .status.dev { background:var(--yellow-bg); color:var(--yellow-text); }
+    .status.ativo { background: var(--green-bg); color: var(--green-text); }
+    .status.dev { background: var(--yellow-bg); color: var(--yellow-text); }
 
-    .card-body { padding:16px 18px; flex:1; }
-    .meta { display:flex; flex-wrap:wrap; align-items:center; gap:7px; margin-bottom:9px; }
+    .card-body { padding: 16px 18px; flex: 1; }
+
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 9px;
+    }
 
     .category {
-      display:inline-block; padding:3px 9px; border:1px solid;
-      border-radius:999px; font-size:11px; font-weight:700;
+      display: inline-block;
+      padding: 3px 9px;
+      border: 1px solid;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
     }
 
-    .software { color:var(--muted); font-size:11.5px; }
-    .card h2 { font-size:16px; line-height:1.3; margin-bottom:7px; }
-    .scope { color:var(--muted); font-size:11.5px; font-weight:600; margin-bottom:9px; }
-    .description { color:var(--secondary); font-size:13px; margin-bottom:12px; }
+    .software { color: var(--muted); font-size: 11.5px; }
+    .card h2 { font-size: 16px; line-height: 1.3; margin-bottom: 7px; }
+    .scope { color: var(--muted); font-size: 11.5px; font-weight: 600; margin-bottom: 9px; }
+    .description { color: var(--secondary); font-size: 13px; margin-bottom: 12px; }
 
     .adjustment {
-      padding:10px 12px; background:var(--blue-bg);
-      border:1px solid #BFDBFE; border-radius:8px;
-      font-size:12px; color:var(--secondary);
+      padding: 10px 12px;
+      background: var(--blue-bg);
+      border: 1px solid #BFDBFE;
+      border-radius: 8px;
+      font-size: 12px;
+      color: var(--secondary);
     }
 
-    .adjustment strong { display:block; color:var(--blue-text); margin-bottom:3px; }
+    .adjustment strong {
+      display: block;
+      color: var(--blue-text);
+      margin-bottom: 3px;
+    }
 
-    .details { padding:0 18px 15px; }
-    .details hr { border:0; border-top:1px solid var(--border); margin-bottom:13px; }
-    .detail-block { padding:13px; border-radius:9px; margin-bottom:10px; font-size:12.5px; }
-    .detail-block h3 { font-size:13px; margin-bottom:7px; }
-    .detail-block ul { padding-left:19px; }
-    .detail-block li { margin-bottom:4px; }
-    .locked { background:#FDF2F4; border:1px solid #F5C2CB; border-left:4px solid var(--red); }
-    .inputs { background:var(--subtle); border:1px solid var(--border); }
-    .changes { background:var(--blue-bg); border:1px solid #BFDBFE; border-left:4px solid #2563EB; }
-    .output { background:#F0FDF4; border:1px solid #BBF7D0; border-left:4px solid #16A34A; }
+    .details { padding: 0 18px 15px; }
+
+    .details hr {
+      border: 0;
+      border-top: 1px solid var(--border);
+      margin-bottom: 13px;
+    }
+
+    .detail-block {
+      padding: 13px;
+      border-radius: 9px;
+      margin-bottom: 10px;
+      font-size: 12.5px;
+    }
+
+    .detail-block h3 { font-size: 13px; margin-bottom: 7px; }
+    .detail-block ul { padding-left: 19px; }
+    .detail-block li { margin-bottom: 4px; }
+
+    .locked {
+      background: #FDF2F4;
+      border: 1px solid #F5C2CB;
+      border-left: 4px solid var(--red);
+    }
+
+    .inputs { background: var(--subtle); border: 1px solid var(--border); }
+
+    .changes {
+      background: var(--blue-bg);
+      border: 1px solid #BFDBFE;
+      border-left: 4px solid #2563EB;
+    }
+
+    .output {
+      background: #F0FDF4;
+      border: 1px solid #BBF7D0;
+      border-left: 4px solid #16A34A;
+    }
 
     .path {
-      background:#fff; border:1px solid #F5C2CB; border-radius:6px;
-      padding:8px; margin-bottom:8px; font:11px monospace; overflow-wrap:anywhere;
+      background: #fff;
+      border: 1px solid #F5C2CB;
+      border-radius: 6px;
+      padding: 8px;
+      margin-bottom: 8px;
+      font: 11px monospace;
+      overflow-wrap: anywhere;
     }
 
     .path-link {
-      display:block; background:#fff; border:1px solid #F5C2CB;
-      border-radius:6px; padding:8px; margin-bottom:8px;
-      font-size:12px; font-weight:700; color:var(--red-dark);
-      overflow-wrap:anywhere;
+      display: block;
+      background: #fff;
+      border: 1px solid #F5C2CB;
+      border-radius: 6px;
+      padding: 8px;
+      margin-bottom: 8px;
+      color: var(--red-dark);
+      font-size: 12px;
+      font-weight: 700;
+      overflow-wrap: anywhere;
     }
 
     .warning {
-      background:#FEF3C7; border:1px solid #FDE68A; color:#92400E;
-      padding:9px 11px; border-radius:7px; margin-top:9px; font-weight:600;
+      background: #FEF3C7;
+      border: 1px solid #FDE68A;
+      color: #92400E;
+      padding: 9px 11px;
+      border-radius: 7px;
+      margin-top: 9px;
+      font-weight: 600;
     }
 
     .card-footer {
-      padding:10px 16px; background:var(--subtle);
-      border-top:1px solid var(--border); display:flex; gap:8px;
+      padding: 10px 16px;
+      background: var(--subtle);
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 8px;
     }
 
     .action {
-      display:inline-flex; justify-content:center; align-items:center;
-      border:0; border-radius:7px; padding:9px 12px;
-      font:inherit; font-size:12px; font-weight:700; cursor:pointer;
-      text-decoration:none;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      border: 0;
+      border-radius: 7px;
+      padding: 9px 12px;
+      font: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      text-align: center;
     }
 
-    .btn-main { flex:1; color:#fff; background:var(--red); }
-    .btn-main:hover { background:var(--red-dark); }
-    .btn-copy { background:#fff; color:var(--secondary); border:1px solid #CBD5E1; }
+    .btn-main { flex: 1; color: #fff; background: var(--red); }
+    .btn-main:hover { background: var(--red-dark); }
+    .btn-link { background: #fff; color: var(--secondary); border: 1px solid #CBD5E1; }
+
+    .btn-disabled {
+      background: #F1F5F9;
+      color: #64748B;
+      border: 1px solid #CBD5E1;
+      cursor: not-allowed;
+    }
 
     .empty {
-      grid-column:1/-1; background:#fff; border:1px solid var(--border);
-      border-radius:10px; padding:40px 20px; text-align:center; color:var(--muted);
+      grid-column: 1 / -1;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 40px 20px;
+      text-align: center;
+      color: var(--muted);
     }
 
-    .guide { max-width:900px; margin:0 auto; }
-    .guide-intro { padding:20px 22px; margin-bottom:18px; }
-    .guide-intro h2 { font-size:20px; margin-bottom:6px; }
-    .guide-intro p,.guide-block p { color:var(--secondary); font-size:13px; }
+    .guide { max-width: 900px; margin: 0 auto; }
+    .guide-intro { padding: 20px 22px; margin-bottom: 18px; }
+    .guide-intro h2 { font-size: 20px; margin-bottom: 6px; }
+    .guide-intro p, .guide-block p { color: var(--secondary); font-size: 13px; }
 
     .guide-block {
-      padding:17px 19px; margin-bottom:16px; background:#FDF2F4;
-      border-color:#F5C2CB; border-left:4px solid var(--red);
+      padding: 17px 19px;
+      margin-bottom: 16px;
+      background: #FDF2F4;
+      border-color: #F5C2CB;
+      border-left: 4px solid var(--red);
     }
 
-    .guide-block h3 { color:var(--red-dark); font-size:14px; margin-bottom:8px; }
+    .guide-block h3 { color: var(--red-dark); font-size: 14px; margin-bottom: 8px; }
+
     .guide-path {
-      display:flex; justify-content:space-between; align-items:center;
-      gap:10px; flex-wrap:wrap; margin-top:10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 10px;
     }
 
-    .guide-path code { overflow-wrap:anywhere; font-size:12px; }
-    .steps { display:grid; gap:12px; margin-bottom:18px; }
-    .step { padding:15px 17px; display:flex; gap:14px; align-items:flex-start; }
+    .guide-path code { overflow-wrap: anywhere; font-size: 12px; }
+    .steps { display: grid; gap: 12px; margin-bottom: 18px; }
+    .step { padding: 15px 17px; display: flex; gap: 14px; align-items: flex-start; }
 
     .step-num {
-      min-width:32px; height:32px; border-radius:50%; background:var(--red);
-      color:white; display:grid; place-items:center; font-weight:700;
+      min-width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--red);
+      color: white;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
     }
 
-    .step h3 { font-size:14px; margin-bottom:4px; }
-    .step p { color:var(--secondary); font-size:13px; }
-    .step code { background:#F1F5F9; padding:1px 5px; border-radius:4px; }
+    .step h3 { font-size: 14px; margin-bottom: 4px; }
+    .step p { color: var(--secondary); font-size: 13px; }
+    .step code { background: #F1F5F9; padding: 1px 5px; border-radius: 4px; }
 
     .result {
-      background:#F0FDF4; border:1px solid #BBF7D0;
-      border-left:4px solid #16A34A; border-radius:10px; padding:17px 20px;
+      background: #F0FDF4;
+      border: 1px solid #BBF7D0;
+      border-left: 4px solid #16A34A;
+      border-radius: 10px;
+      padding: 17px 20px;
     }
 
-    .result h3 { color:var(--green-text); font-size:14px; margin-bottom:9px; }
-    .result ul { padding-left:20px; font-size:13px; }
-    .result li { margin-bottom:5px; }
+    .result h3 { color: var(--green-text); font-size: 14px; margin-bottom: 9px; }
+    .result ul { padding-left: 20px; font-size: 13px; }
+    .result li { margin-bottom: 5px; }
 
-    .toast {
-      position:fixed; right:22px; bottom:22px; background:var(--navy);
-      color:white; padding:12px 17px; border-radius:8px;
-      font-size:13px; font-weight:700; opacity:0; transform:translateY(8px);
-      transition:.2s; pointer-events:none;
+    @media (max-width: 850px) {
+      .kpis { grid-template-columns: repeat(2, 1fr); }
+      .filter-box { grid-template-columns: 1fr; }
     }
 
-    .toast.show { opacity:1; transform:translateY(0); }
-
-    @media (max-width:850px) {
-      .kpis { grid-template-columns:repeat(2,1fr); }
-      .filter-box { grid-template-columns:1fr; }
-    }
-
-    @media (max-width:500px) {
-      main { padding:16px 12px 40px; }
-      .topbar { padding:14px 12px; }
-      .cards { grid-template-columns:1fr; }
-      .kpis { gap:8px; }
-      .kpi { padding:11px; }
-      .kpi strong { font-size:23px; }
+    @media (max-width: 500px) {
+      main { padding: 16px 12px 40px; }
+      .topbar { padding: 14px 12px; }
+      .cards { grid-template-columns: 1fr; }
+      .kpis { gap: 8px; }
+      .kpi { padding: 11px; }
+      .kpi strong { font-size: 23px; }
+      .logo-img { width: 130px; }
     }
   </style>
 </head>
@@ -289,7 +486,7 @@
 <header class="topbar">
   <div class="topbar-inner">
     <div class="brand">
-      <div class="logo">SYSTRA</div>
+      <img class="logo-img" src="./logo_systra.jpeg" alt="SYSTRA">
       <div>
         <h1>Catálogo de Automações BIM — Sistemas</h1>
         <p class="subtitle">Repositório oficial somente leitura · Governança e padronização</p>
@@ -372,7 +569,7 @@
       </p>
       <div class="guide-path">
         <code>Proj sistemas TIC-TIM - CRRC &gt; Documents &gt; General &gt; 5. Work in progress &gt; BIM &gt; pyRevit</code>
-        <a class="action btn-copy"
+        <a class="action btn-link"
            href="https://systragroup.sharepoint.com/:f:/r/sites/ProjsistemasTIC-TIM-CRRC/Documents%20partages/General/5.%20Work%20in%20progress/BIM/pyRevit?d=w4b87c67a21b54accb1dc04a2a41b9836&amp;csf=1&amp;web=1&amp;e=UFhCET"
            target="_blank" rel="noopener noreferrer">
           ↗ Abrir pasta no SharePoint
@@ -383,31 +580,39 @@
     <div class="steps">
       <article class="step">
         <div class="step-num">1</div>
-        <div><h3>Instalar o pyRevit pelo Portal da Empresa SYSTRA</h3>
+        <div>
+          <h3>Instalar o pyRevit pelo Portal da Empresa SYSTRA</h3>
           <p>No menu Iniciar do Windows, abra o <strong>Portal da Empresa (Company Portal)</strong>.
           Procure por <code>pyRevit</code> (versão <strong>6.4.0.26100</strong> ou superior)
-          e clique em <strong>Instalar selecionado</strong>.</p></div>
+          e clique em <strong>Instalar selecionado</strong>.</p>
+        </div>
       </article>
 
       <article class="step">
         <div class="step-num">2</div>
-        <div><h3>Abrir as configurações do pyRevit no Revit</h3>
+        <div>
+          <h3>Abrir as configurações do pyRevit no Revit</h3>
           <p>Abra o Autodesk Revit, acesse a aba <strong>pyRevit</strong> na faixa de opções
-          (Ribbon) e clique no ícone de engrenagem <strong>Settings</strong>.</p></div>
+          (Ribbon) e clique no ícone de engrenagem <strong>Settings</strong>.</p>
+        </div>
       </article>
 
       <article class="step">
         <div class="step-num">3</div>
-        <div><h3>Vincular a pasta oficial</h3>
+        <div>
+          <h3>Vincular a pasta oficial</h3>
           <p>Na janela <em>pyRevit Settings</em>, expanda <strong>Custom Extension Directories</strong>,
-          clique em <strong>Add folder</strong> e selecione a pasta pyRevit no caminho indicado acima.</p></div>
+          clique em <strong>Add folder</strong> e selecione a pasta pyRevit no caminho indicado acima.</p>
+        </div>
       </article>
 
       <article class="step">
         <div class="step-num">4</div>
-        <div><h3>Salvar, recarregar e validar a Aba SYS</h3>
+        <div>
+          <h3>Salvar, recarregar e validar a Aba SYS</h3>
           <p>Clique em <strong>Save Settings and Reload</strong>. As abas pyRevit e SYS deverão
-          ficar disponíveis no Revit, com os painéis Folhas, Modelagem e Verificação.</p></div>
+          ficar disponíveis no Revit, com os painéis Folhas, Modelagem e Verificação.</p>
+        </div>
       </article>
     </div>
 
@@ -423,218 +628,402 @@
   </section>
 </main>
 
-<div class="toast" id="toast">✅ Caminho copiado para a área de transferência!</div>
-
 <script>
 const automacoes = [
   {
-    id:"AUT-BT-01", titulo:"Posicionamento de Luminárias",
-    categoria:"Baixa Tensão", status:"Ativo", software:"Revit / Dynamo",
-    escopo:"Projetos com escopo BIM para BT",
-    caminho:"SYSTRA Brasil > BIM Sistemas > 01_PRODUCAO > Baixa_Tensao > AUT-BT-01_Posicionamento_Luminarias.dyn",
-    descricao:"Distribui luminárias automaticamente em ambientes conforme critérios iluminotécnicos estabelecidos pela norma NBR ISO/CIE 8995-1.",
-    resumo:"Ajustar tabela de iluminância (lux) conforme memorial descritivo/norma do contrato e selecionar as famílias de luminárias aprovadas.",
-    naoMexer:["Não abrir o grafo no Dynamo Editor para alterar os nós de cálculo geométrico da malha.","Não alterar a lógica interna de atendimento à NBR ISO/CIE 8995-1."],
-    inputs:["Ambientes (Rooms) devidamente delimitados e com altura/pé-direito definidos no modelo.","Famílias de luminárias carregadas no projeto com parâmetros de fluxo luminoso preenchidos.","Nível de iluminância (lux) exigido por tipo de ambiente."],
-    alterar:["Tabela/parâmetro de iluminância (lux) conforme memorial descritivo ou caderno de encargos do cliente.","Seleção das famílias de luminárias homologadas para o projeto ativo."],
-    output:"Luminárias distribuídas automaticamente em malha regular nos ambientes selecionados do Revit.", avisos:""
+    id: "AUT-BT-01",
+    titulo: "Posicionamento de Luminárias",
+    categoria: "Baixa Tensão",
+    status: "Ativo",
+    software: "Revit / Dynamo",
+    escopo: "Projetos com escopo BIM para BT",
+    caminho: "SYSTRA Brasil > BIM Sistemas > 01_PRODUCAO > Baixa_Tensao > AUT-BT-01_Posicionamento_Luminarias.dyn",
+    descricao: "Distribui luminárias automaticamente em ambientes conforme critérios iluminotécnicos estabelecidos pela norma NBR ISO/CIE 8995-1.",
+    resumo: "Ajustar tabela de iluminância (lux) conforme memorial descritivo/norma do contrato e selecionar as famílias de luminárias aprovadas.",
+    naoMexer: [
+      "Não abrir o grafo no Dynamo Editor para alterar os nós de cálculo geométrico da malha.",
+      "Não alterar a lógica interna de atendimento à NBR ISO/CIE 8995-1."
+    ],
+    inputs: [
+      "Ambientes (Rooms) devidamente delimitados e com altura/pé-direito definidos no modelo.",
+      "Famílias de luminárias carregadas no projeto com parâmetros de fluxo luminoso preenchidos.",
+      "Nível de iluminância (lux) exigido por tipo de ambiente."
+    ],
+    alterar: [
+      "Tabela/parâmetro de iluminância (lux) conforme memorial descritivo ou caderno de encargos do cliente.",
+      "Seleção das famílias de luminárias homologadas para o projeto ativo."
+    ],
+    output: "Luminárias distribuídas automaticamente em malha regular nos ambientes selecionados do Revit.",
+    avisos: ""
   },
   {
-    id:"AUT-BT-02", titulo:"Cálculo e Representação de Área Iluminada",
-    categoria:"Baixa Tensão", status:"Ativo", software:"Revit / Python",
-    escopo:"Projetos com escopo BIM para BT",
-    caminho:"SYSTRA Brasil > BIM Sistemas > 01_PRODUCAO > Baixa_Tensao > AUT-BT-02_Area_Iluminada.py",
-    descricao:"Calcula e representa graficamente a malha de área iluminada pelas luminárias posicionadas no ambiente, considerando obstáculos físicos a partir dos arquivos fotométricos IES do fabricante.",
-    resumo:"Informar o diretório dos arquivos .IES dos fabricantes homologados no contrato e definir a altura do plano de trabalho.",
-    naoMexer:["Não editar o algoritmo Python de leitura fotométrica IES e detecção de obstrução 3D.","Não modificar os estilos de linha/preenchimento padrão da grade isolux."],
-    inputs:["Luminárias já posicionadas no ambiente.","Arquivos fotométricos .IES originais fornecidos pelos fabricantes de cada luminária.","Equipamentos e mobiliários modelados no ambiente (considerados como obstáculos de sombra)."],
-    alterar:["Diretório/pasta contendo os arquivos .IES dos fabricantes homologados para o contrato.","Altura do plano de trabalho (ex.: 0,75 m ou piso) conforme critério normativo do ambiente."],
-    output:"Mapa de cores (gradiente térmico) e curvas isolux de iluminância no ambiente validando o atendimento à norma.", avisos:""
+    id: "AUT-BT-02",
+    titulo: "Cálculo e Representação de Área Iluminada",
+    categoria: "Baixa Tensão",
+    status: "Ativo",
+    software: "Revit / Python",
+    escopo: "Projetos com escopo BIM para BT",
+    caminho: "SYSTRA Brasil > BIM Sistemas > 01_PRODUCAO > Baixa_Tensao > AUT-BT-02_Area_Iluminada.py",
+    descricao: "Calcula e representa graficamente a malha de área iluminada pelas luminárias posicionadas no ambiente, considerando obstáculos físicos a partir dos arquivos fotométricos IES do fabricante.",
+    resumo: "Informar o diretório dos arquivos .IES dos fabricantes homologados no contrato e definir a altura do plano de trabalho.",
+    naoMexer: [
+      "Não editar o algoritmo Python de leitura fotométrica IES e detecção de obstrução 3D.",
+      "Não modificar os estilos de linha/preenchimento padrão da grade isolux."
+    ],
+    inputs: [
+      "Luminárias já posicionadas no ambiente.",
+      "Arquivos fotométricos .IES originais fornecidos pelos fabricantes de cada luminária.",
+      "Equipamentos e mobiliários modelados no ambiente (considerados como obstáculos de sombra)."
+    ],
+    alterar: [
+      "Diretório/pasta contendo os arquivos .IES dos fabricantes homologados para o contrato.",
+      "Altura do plano de trabalho (ex.: 0,75 m ou piso) conforme critério normativo do ambiente."
+    ],
+    output: "Mapa de cores (gradiente térmico) e curvas isolux de iluminância no ambiente validando o atendimento à norma.",
+    avisos: ""
   },
   {
-    id:"AUT-BT-03", titulo:"Distribuição de Tomadas",
-    categoria:"Baixa Tensão", status:"Ativo", software:"Revit / Python",
-    escopo:"Projetos com escopo BIM para BT",
-    caminho:"https://systragroup.sharepoint.com/:f:/r/sites/ProjsistemasTIC-TIM-CRRC/Documents%20partages/General/5.%20Work%20in%20progress/BIM/pyRevit?d=w4b87c67a21b54accb1dc04a2a41b9836&csf=1&web=1&e=DJhXY7",
-    descricao:"Realiza a distribuição automática de tomadas ao longo do perímetro dos ambientes conforme critérios da norma NBR 5410, com interface dedicada para edição manual individual de parâmetros elétricos.",
-    resumo:"Configurar na janela 'Dados elétricos por instância' a Tensão (127V/220V), Nº de fases, Potência Aparente (VA) e Fator de potência.",
-    naoMexer:["Não alterar as regras de espaçamento perimetral da NBR 5410 codificadas no script.","Não renomear os parâmetros compartilhados elétricos das famílias de tomadas."],
-    inputs:["Ambientes (Rooms) com perímetro e área calculados (ex.: Bilheteria, Salas Técnicas).","Famílias de tomadas (2P+T) carregadas no modelo Revit.","Definição de uso/classificação do ambiente."],
-    alterar:["Na interface 'Dados elétricos por instância', ajustar individualmente: Tensão (127V/220V), Nº de fases, Potência Aparente (VA) e Fator de potência.","Selecionar as famílias padrão de tomadas aprovadas pelo cliente do projeto."],
-    output:"Tomadas alocadas nas paredes conforme NBR 5410 com parâmetros elétricos preenchidos por instância.", avisos:""
+    id: "AUT-BT-03",
+    titulo: "Distribuição de Tomadas",
+    categoria: "Baixa Tensão",
+    status: "Ativo",
+    software: "Revit / Python",
+    escopo: "Projetos com escopo BIM para BT",
+    caminho: "https://systragroup.sharepoint.com/:f:/r/sites/ProjsistemasTIC-TIM-CRRC/Documents%20partages/General/5.%20Work%20in%20progress/BIM/pyRevit?d=w4b87c67a21b54accb1dc04a2a41b9836&csf=1&web=1&e=DJhXY7",
+    descricao: "Realiza a distribuição automática de tomadas ao longo do perímetro dos ambientes conforme critérios da norma NBR 5410, com interface dedicada para edição manual individual de parâmetros elétricos.",
+    resumo: "Configurar na janela 'Dados elétricos por instância' a Tensão (127V/220V), Nº de fases, Potência Aparente (VA) e Fator de potência.",
+    naoMexer: [
+      "Não alterar as regras de espaçamento perimetral da NBR 5410 codificadas no script.",
+      "Não renomear os parâmetros compartilhados elétricos das famílias de tomadas."
+    ],
+    inputs: [
+      "Ambientes (Rooms) com perímetro e área calculados (ex.: Bilheteria, Salas Técnicas).",
+      "Famílias de tomadas (2P+T) carregadas no modelo Revit.",
+      "Definição de uso/classificação do ambiente."
+    ],
+    alterar: [
+      "Na interface 'Dados elétricos por instância', ajustar individualmente: Tensão (127V/220V), Nº de fases, Potência Aparente (VA) e Fator de potência.",
+      "Selecionar as famílias padrão de tomadas aprovadas pelo cliente do projeto."
+    ],
+    output: "Tomadas alocadas nas paredes conforme NBR 5410 com parâmetros elétricos preenchidos por instância.",
+    avisos: ""
   },
   {
-    id:"AUT-BT-04", titulo:"Distribuição de Infraestrutura Secundária",
-    categoria:"Baixa Tensão", status:"Ativo", software:"Revit / Python",
-    escopo:"Projetos com escopo BIM para BT",
-    caminho:"https://systragroup.sharepoint.com/:f:/r/sites/ProjsistemasTIC-TIM-CRRC/Documents%20partages/General/5.%20Work%20in%20progress/BIM/pyRevit?d=w4b87c67a21b54accb1dc04a2a41b9836&csf=1&web=1&e=DJhXY7",
-    descricao:"Cria e roteia automaticamente conduítes (eletrodutos) conectando equipamentos, tomadas e luminárias à infraestrutura primária (eletrocalhas/leitos) e ao quadro elétrico.",
-    resumo:"Definir o tipo e diâmetro mínimo de eletroduto/conduíte especificado no caderno de encargos e a elevação padrão de caminhamento.",
-    naoMexer:["Não modificar a rotina de roteamento ortogonal e conexão automática às eletrocalhas.","Não alterar os conectores elétricos nativos das famílias."],
-    inputs:["Equipamentos, tomadas e luminárias devidamente locados no ambiente.","Infraestrutura primária (eletrocalhas/leitos de cabos) modelada na rota.","Quadro elétrico (Painel) posicionado."],
-    alterar:["Tipo de família de conduíte/eletroduto e diâmetro mínimo especificado no caderno de encargos do projeto.","Elevação/cota padrão de caminhamento horizontal no entreforro ou parede."],
-    output:"Rede de conduítes conectada automaticamente entre pontos de consumo, eletrocalhas primárias e quadros.", avisos:""
+    id: "AUT-BT-04",
+    titulo: "Distribuição de Infraestrutura Secundária",
+    categoria: "Baixa Tensão",
+    status: "Ativo",
+    software: "Revit / Python",
+    escopo: "Projetos com escopo BIM para BT",
+    caminho: "https://systragroup.sharepoint.com/:f:/r/sites/ProjsistemasTIC-TIM-CRRC/Documents%20partages/General/5.%20Work%20in%20progress/BIM/pyRevit?d=w4b87c67a21b54accb1dc04a2a41b9836&csf=1&web=1&e=DJhXY7",
+    descricao: "Cria e roteia automaticamente conduítes (eletrodutos) conectando equipamentos, tomadas e luminárias à infraestrutura primária (eletrocalhas/leitos) e ao quadro elétrico.",
+    resumo: "Definir o tipo e diâmetro mínimo de eletroduto/conduíte especificado no caderno de encargos e a elevação padrão de caminhamento.",
+    naoMexer: [
+      "Não modificar a rotina de roteamento ortogonal e conexão automática às eletrocalhas.",
+      "Não alterar os conectores elétricos nativos das famílias."
+    ],
+    inputs: [
+      "Equipamentos, tomadas e luminárias devidamente locados no ambiente.",
+      "Infraestrutura primária (eletrocalhas/leitos de cabos) modelada na rota.",
+      "Quadro elétrico (Painel) posicionado."
+    ],
+    alterar: [
+      "Tipo de família de conduíte/eletroduto e diâmetro mínimo especificado no caderno de encargos do projeto.",
+      "Elevação/cota padrão de caminhamento horizontal no entreforro ou parede."
+    ],
+    output: "Rede de conduítes conectada automaticamente entre pontos de consumo, eletrocalhas primárias e quadros.",
+    avisos: ""
   },
   {
-    id:"AUT-BT-05", titulo:"Distribuição de Quadros e Fios",
-    categoria:"Baixa Tensão", status:"Ativo", software:"Revit / Python",
-    escopo:"Projetos com escopo BIM para BT",
-    caminho:"https://systragroup.sharepoint.com/:f:/r/sites/ProjsistemasTIC-TIM-CRRC/Documents%20partages/General/5.%20Work%20in%20progress/BIM/pyRevit?d=w4b87c67a21b54accb1dc04a2a41b9836&csf=1&web=1&e=DJhXY7",
-    descricao:"Interface 'Montagem de fios por painel' que permite selecionar o Rack/Painel, escolher bitola do fio e número de condutores (Fase, Neutro, Terra) por circuito, gerando a fiação e representação gráfica pela malha híbrida de conduítes e bandejas.",
-    resumo:"Selecionar o Rack/Painel do projeto, o tipo de fiação/bitola (ex.: 2.5 mm²) e a configuração de Fase, Neutro e Terra por circuito.",
-    naoMexer:["Não alterar o algoritmo de busca de caminho na malha híbrida de conduítes e bandejas.","Não modificar os tipos de sistema de fiação base do template."],
-    inputs:["Circuitos elétricos criados no Revit e associados ao respectivo painel/rack.","Malha híbrida de conduítes e eletrocalhas/bandejas conectada sem desconexões."],
-    alterar:["Selecionar o Rack / Painel específico do modelo (ex.: PRT-STO-RK-006).","Definir o Tipo de fiação / bitola (ex.: 2.5) e quantidades de condutores (Fase, Neutro, Terra) para os circuitos marcados."],
-    output:"Wires (fios) gerados automaticamente com representação gráfica seguindo a rota real da infraestrutura modelada.", avisos:""
+    id: "AUT-BT-05",
+    titulo: "Distribuição de Quadros e Fios",
+    categoria: "Baixa Tensão",
+    status: "Ativo",
+    software: "Revit / Python",
+    escopo: "Projetos com escopo BIM para BT",
+    caminho: "https://systragroup.sharepoint.com/:f:/r/sites/ProjsistemasTIC-TIM-CRRC/Documents%20partages/General/5.%20Work%20in%20progress/BIM/pyRevit?d=w4b87c67a21b54accb1dc04a2a41b9836&csf=1&web=1&e=DJhXY7",
+    descricao: "Interface 'Montagem de fios por painel' que permite selecionar o Rack/Painel, escolher bitola do fio e número de condutores (Fase, Neutro, Terra) por circuito, gerando a fiação e representação gráfica pela malha híbrida de conduítes e bandejas.",
+    resumo: "Selecionar o Rack/Painel do projeto, o tipo de fiação/bitola (ex.: 2.5 mm²) e a configuração de Fase, Neutro e Terra por circuito.",
+    naoMexer: [
+      "Não alterar o algoritmo de busca de caminho na malha híbrida de conduítes e bandejas.",
+      "Não modificar os tipos de sistema de fiação base do template."
+    ],
+    inputs: [
+      "Circuitos elétricos criados no Revit e associados ao respectivo painel/rack.",
+      "Malha híbrida de conduítes e eletrocalhas/bandejas conectada sem desconexões."
+    ],
+    alterar: [
+      "Selecionar o Rack / Painel específico do modelo (ex.: PRT-STO-RK-006).",
+      "Definir o Tipo de fiação / bitola (ex.: 2.5) e quantidades de condutores (Fase, Neutro, Terra) para os circuitos marcados."
+    ],
+    output: "Wires (fios) gerados automaticamente com representação gráfica seguindo a rota real da infraestrutura modelada.",
+    avisos: ""
   },
   {
-    id:"AUT-QUA-01", titulo:"Atualizações de Modelos Federados",
-    categoria:"Qualidade & Federação", status:"Ativo",
-    software:"Navisworks Manage 2026 / PowerShell / Autodesk Forma",
-    escopo:"Todos os projetos",
-    caminho:"https://systragroup.sharepoint.com/:u:/r/sites/BIMSistemas/Documents%20partages/Geral/_TIME%20BIM/AUTOMA%C3%87%C3%95ES/Federados/federadoscsv.ps1?d=w14bb457ea0d64c119b487e4fad548b5f&csf=1&web=1&e=cDtmtj",
-    descricao:"Executa em segundo plano (via PowerShell + DLL Navisworks Manage 2026) a atualização semanal dos arquivos federados (.nwf) conforme entregas das equipes de produção, salva o status de colisões, grava o .nwd atualizado e sincroniza diretamente no Autodesk Forma.",
-    resumo:"Atualizar o arquivo .txt com a lista de modelos federados (.nwf) do contrato e apontar o diretório de saída RELATORIOS.",
-    naoMexer:["Não editar o script PowerShell nem a DLL compilada do Navisworks.","Não alterar o padrão de sufixo '-clash.csv' gerado na pasta RELATORIOS (usado pelo Power BI)."],
-    inputs:["Arquivo .txt contendo a lista de caminhos dos modelos federados (.nwf) a processar.","Modelos disciplinares atualizados semanalmente pelas equipes de produção."],
-    alterar:["Arquivo .txt de lista dos federados do contrato (ex.: Federado SE Tiete.nwf, Federado Campinas.nwf).","Caminho da pasta de saída RELATORIOS no SharePoint / Autodesk Forma do projeto."],
-    output:"Arquivo .nwd atualizado no diretório do modelo, status de colisões salvo no .nwf original e CSV de clashes salvo em RELATORIOS.",
-    avisos:"Certifique-se de que não há instâncias travadas do Navisworks antes da execução; o script limpa processos fantasmas automaticamente ao iniciar."
+    id: "AUT-QUA-01",
+    titulo: "Atualizações de Modelos Federados",
+    categoria: "Qualidade & Federação",
+    status: "Ativo",
+    software: "Navisworks Manage 2026 / PowerShell / Autodesk Forma",
+    escopo: "Todos os projetos",
+    caminho: "https://systragroup.sharepoint.com/:u:/r/sites/BIMSistemas/Documents%20partages/Geral/_TIME%20BIM/AUTOMA%C3%87%C3%95ES/Federados/federadoscsv.ps1?d=w14bb457ea0d64c119b487e4fad548b5f&csf=1&web=1&e=cDtmtj",
+    descricao: "Executa em segundo plano (via PowerShell + DLL Navisworks Manage 2026) a atualização semanal dos arquivos federados (.nwf) conforme entregas das equipes de produção, salva o status de colisões, grava o .nwd atualizado e sincroniza diretamente no Autodesk Forma.",
+    resumo: "Atualizar o arquivo .txt com a lista de modelos federados (.nwf) do contrato e apontar o diretório de saída RELATORIOS.",
+    naoMexer: [
+      "Não editar o script PowerShell nem a DLL compilada do Navisworks.",
+      "Não alterar o padrão de sufixo '-clash.csv' gerado na pasta RELATORIOS (usado pelo Power BI)."
+    ],
+    inputs: [
+      "Arquivo .txt contendo a lista de caminhos dos modelos federados (.nwf) a processar.",
+      "Modelos disciplinares atualizados semanalmente pelas equipes de produção."
+    ],
+    alterar: [
+      "Arquivo .txt de lista dos federados do contrato (ex.: Federado SE Tiete.nwf, Federado Campinas.nwf).",
+      "Caminho da pasta de saída RELATORIOS no SharePoint / Autodesk Forma do projeto."
+    ],
+    output: "Arquivo .nwd atualizado no diretório do modelo, status de colisões salvo no .nwf original e CSV de clashes salvo em RELATORIOS.",
+    avisos: "Certifique-se de que não há instâncias travadas do Navisworks antes da execução; o script limpa processos fantasmas automaticamente ao iniciar."
   },
   {
-    id:"AUT-QUA-02", titulo:"Geração de Relatório de Interferências entre Disciplinas",
-    categoria:"Qualidade & Federação", status:"Em Desenvolvimento",
-    software:"Navisworks / Autodesk Forma / Power BI", escopo:"Todos os projetos",
-    caminho:"https://systragroup.sharepoint.com/:u:/r/sites/BIMSistemas/Documents%20partages/Geral/_TIME%20BIM/DASHBOARD/Dashboard%20interfer%C3%AAncias.pbix?d=w4363dcf23cfb4c67ac2aa275dab210ce&csf=1&web=1&e=XyXwFL",
-    descricao:"Consolida os relatórios CSV de interferências exportados dos modelos federados em banco de dados padronizado para o dashboard 'BIM - SISTEMAS' (Power BI), monitorando tempo de resposta, número absoluto de clashes ativos, localidade, disciplina primária e criticidade.",
-    resumo:"Apontar a pasta RELATORIOS do projeto no Autodesk Forma/ACC e validar as siglas de disciplina (AUT, ENE, SIN, TEL).",
-    naoMexer:["Não alterar as medidas DAX, relacionamentos ou estrutura de colunas do modelo semântico do Power BI.","Não renomear manualmente os cabeçalhos dos arquivos CSV exportados."],
-    inputs:["Arquivos CSV padronizados (*-clash.csv) gerados semanalmente na pasta RELATORIOS do Autodesk Forma / ACC."],
-    alterar:["Parâmetro de caminho da pasta RELATORIOS do projeto específico no Autodesk Forma / ACC.","Regras de agrupamento/criticidade e siglas de disciplinas ativas no contrato (ex.: AUT, ENE, SIN, TEL)."],
-    output:"Base consolidada alimentando o painel executivo 'BIM - SISTEMAS' com evolução semanal de status (New, Active, Reviewed, Approved, Resolved).",
-    avisos:"Automação em fase final de desenvolvimento e validação com os times de Coordenação BIM."
+    id: "AUT-QUA-02",
+    titulo: "Geração de Relatório de Interferências entre Disciplinas",
+    categoria: "Qualidade & Federação",
+    status: "Em Desenvolvimento",
+    software: "Navisworks / Autodesk Forma / Power BI",
+    escopo: "Todos os projetos",
+    caminho: "https://systragroup.sharepoint.com/:u:/r/sites/BIMSistemas/Documents%20partages/Geral/_TIME%20BIM/DASHBOARD/Dashboard%20interfer%C3%AAncias.pbix?d=w4363dcf23cfb4c67ac2aa275dab210ce&csf=1&web=1&e=XyXwFL",
+    descricao: "Consolida os relatórios CSV de interferências exportados dos modelos federados em banco de dados padronizado para o dashboard 'BIM - SISTEMAS' (Power BI), monitorando tempo de resposta, número absoluto de clashes ativos, localidade, disciplina primária e criticidade.",
+    resumo: "Apontar a pasta RELATORIOS do projeto no Autodesk Forma/ACC e validar as siglas de disciplina (AUT, ENE, SIN, TEL).",
+    naoMexer: [
+      "Não alterar as medidas DAX, relacionamentos ou estrutura de colunas do modelo semântico do Power BI.",
+      "Não renomear manualmente os cabeçalhos dos arquivos CSV exportados."
+    ],
+    inputs: [
+      "Arquivos CSV padronizados (*-clash.csv) gerados semanalmente na pasta RELATORIOS do Autodesk Forma / ACC."
+    ],
+    alterar: [
+      "Parâmetro de caminho da pasta RELATORIOS do projeto específico no Autodesk Forma / ACC.",
+      "Regras de agrupamento/criticidade e siglas de disciplinas ativas no contrato (ex.: AUT, ENE, SIN, TEL)."
+    ],
+    output: "Base consolidada alimentando o painel executivo 'BIM - SISTEMAS' com evolução semanal de status (New, Active, Reviewed, Approved, Resolved).",
+    avisos: "Automação em fase final de desenvolvimento e validação com os times de Coordenação BIM."
   },
   {
-    id:"AUT-QUA-03", titulo:"Verificação Automatizada de IFCs",
-    categoria:"Qualidade & Federação", status:"Em Desenvolvimento",
-    software:"Python / Verificador PropertySets IFC",
-    escopo:"Todos os projetos (ex.: Metrô SP / TIC)",
-    caminho:"SYSTRA Brasil > BIM Sistemas > 01_PRODUCAO > Qualidade_Federacao > AUT-QUA-03_Checker_IFC.py",
-    descricao:"Aplica regras de verificação de dados (PSets e propriedades) em arquivos IFC exportados, gerando relatório detalhado em Excel com % de conformidade por categoria IFC, propriedades ausentes, vazias, tipo incorreto e elementos proxies.",
-    resumo:"Selecionar o arquivo .ifc alvo e carregar o conjunto de regras de PropertySets exigido pelo cliente (ex.: MetroClassificacao).",
-    naoMexer:["Não alterar o motor de leitura IFC nem o template de geração das abas do relatório Excel.","Não modificar a estrutura padrão do JSON/tabela de regras."],
-    inputs:["Arquivo .ifc exportado do modelo disciplinar.","Configuração de regras de verificação (Tipo IFC, nome do PropertySet e Propriedade)."],
-    alterar:["Selecionar o arquivo .ifc específico da entrega.","Carregar/selecionar o conjunto de regras de PropertySets exigido pelo cliente do contrato (ex.: MetroClassificacao / PSet Metro)."],
-    output:"Planilha Excel 'Relatório de Verificação IFC' contendo aba Resumo executivo e abas de detalhamento por categoria IFC.",
-    avisos:"Ferramenta em desenvolvimento — utilizar em conjunto com a validação do time de Verificação BIM."
+    id: "AUT-QUA-03",
+    titulo: "Verificação Automatizada de IFCs",
+    categoria: "Qualidade & Federação",
+    status: "Em Desenvolvimento",
+    software: "Python / Verificador PropertySets IFC",
+    escopo: "Todos os projetos (ex.: Metrô SP / TIC)",
+    caminho: "SYSTRA Brasil > BIM Sistemas > 01_PRODUCAO > Qualidade_Federacao > AUT-QUA-03_Checker_IFC.py",
+    descricao: "Aplica regras de verificação de dados (PSets e propriedades) em arquivos IFC exportados, gerando relatório detalhado em Excel com % de conformidade por categoria IFC, propriedades ausentes, vazias, tipo incorreto e elementos proxies.",
+    resumo: "Selecionar o arquivo .ifc alvo e carregar o conjunto de regras de PropertySets exigido pelo cliente (ex.: MetroClassificacao).",
+    naoMexer: [
+      "Não alterar o motor de leitura IFC nem o template de geração das abas do relatório Excel.",
+      "Não modificar a estrutura padrão do JSON/tabela de regras."
+    ],
+    inputs: [
+      "Arquivo .ifc exportado do modelo disciplinar.",
+      "Configuração de regras de verificação (Tipo IFC, nome do PropertySet e Propriedade)."
+    ],
+    alterar: [
+      "Selecionar o arquivo .ifc específico da entrega.",
+      "Carregar/selecionar o conjunto de regras de PropertySets exigido pelo cliente do contrato (ex.: MetroClassificacao / PSet Metro)."
+    ],
+    output: "Planilha Excel 'Relatório de Verificação IFC' contendo aba Resumo executivo e abas de detalhamento por categoria IFC.",
+    avisos: "Ferramenta em desenvolvimento — utilizar em conjunto com a validação do time de Verificação BIM."
   },
   {
-    id:"AUT-DOC-01", titulo:"Exportador de Folhas para AutoCAD (DWG)",
-    categoria:"Documentação & Modelagem (pyRevit)", status:"Ativo",
-    software:"Revit / pyRevit (Aba SYS > Folhas)", escopo:"Todos os projetos",
-    caminho:"https://systragroup.sharepoint.com/:f:/r/sites/ProjsistemasTIC-TIM-CRRC/Documents%20partages/General/5.%20Work%20in%20progress/BIM/pyRevit?d=w4b87c67a21b54accb1dc04a2a41b9836&csf=1&web=1&e=UFhCET",
-    descricao:"Botão 'Exportador' na aba SYS do pyRevit que abre uma interface para selecionar múltiplas folhas (Sheets) do projeto e exportá-las em lote para um único arquivo AutoCAD (.dwg) utilizando o template configurado.",
-    resumo:"Selecionar o grupo de folhas desejadas na interface e apontar o template de exportação DWG específico do cliente.",
-    naoMexer:["Não editar os scripts Python dentro da pasta compartilhada pyRevit na rede.","Manter o vínculo da extensão apontado para a pasta oficial nas configurações do pyRevit."],
-    inputs:["Folhas (Sheets) devidamente montadas no navegador de projeto do Revit.","Template de configuração de exportação DWG do projeto."],
-    alterar:["Selecionar na interface do botão o conjunto de folhas da emissão atual.","Escolher o template de layers/exportação DWG padrão exigido pelo cliente do contrato."],
-    output:"Arquivo AutoCAD (.dwg) único consolidando todas as folhas selecionadas.",
-    avisos:"ATENÇÃO: O processo é demorado para pacotes grandes. Caso algum arquivo do AutoCAD esteja aberto no computador, o programa inserirá as folhas dentro desse arquivo — rode obrigatoriamente com o AutoCAD fechado!"
+    id: "AUT-DOC-01",
+    titulo: "Exportador de Folhas para AutoCAD (DWG)",
+    categoria: "Documentação & Modelagem (pyRevit)",
+    status: "Ativo",
+    software: "Revit / pyRevit (Aba SYS > Folhas)",
+    escopo: "Todos os projetos",
+    caminho: "https://systragroup.sharepoint.com/:f:/r/sites/ProjsistemasTIC-TIM-CRRC/Documents%20partages/General/5.%20Work%20in%20progress/BIM/pyRevit?d=w4b87c67a21b54accb1dc04a2a41b9836&csf=1&web=1&e=UFhCET",
+    descricao: "Botão 'Exportador' na aba SYS do pyRevit que abre uma interface para selecionar múltiplas folhas (Sheets) do projeto e exportá-las em lote para um único arquivo AutoCAD (.dwg) utilizando o template configurado.",
+    resumo: "Selecionar o grupo de folhas desejadas na interface e apontar o template de exportação DWG específico do cliente.",
+    naoMexer: [
+      "Não editar os scripts Python dentro da pasta compartilhada pyRevit na rede.",
+      "Manter o vínculo da extensão apontado para a pasta oficial nas configurações do pyRevit."
+    ],
+    inputs: [
+      "Folhas (Sheets) devidamente montadas no navegador de projeto do Revit.",
+      "Template de configuração de exportação DWG do projeto."
+    ],
+    alterar: [
+      "Selecionar na interface do botão o conjunto de folhas da emissão atual.",
+      "Escolher o template de layers/exportação DWG padrão exigido pelo cliente do contrato."
+    ],
+    output: "Arquivo AutoCAD (.dwg) único consolidando todas as folhas selecionadas.",
+    avisos: "ATENÇÃO: O processo é demorado para pacotes grandes. Caso algum arquivo do AutoCAD esteja aberto no computador, o programa inserirá as folhas dentro desse arquivo — rode obrigatoriamente com o AutoCAD fechado!"
   },
   {
-    id:"AUT-DOC-02", titulo:"Copiador de Grids entre Modelos",
-    categoria:"Documentação & Modelagem (pyRevit)", status:"Ativo",
-    software:"Revit / pyRevit (Aba SYS > Modelagem)", escopo:"Todos os projetos",
-    caminho:"https://systragroup.sharepoint.com/:f:/r/sites/ProjsistemasTIC-TIM-CRRC/Documents%20partages/General/5.%20Work%20in%20progress/BIM/pyRevit?d=w4b87c67a21b54accb1dc04a2a41b9836&csf=1&web=1&e=UFhCET",
-    descricao:"Ferramenta integrada na aba SYS (painel Modelagem) para replicar e sincronizar eixos (Grids) de referência entre modelos vinculados e arquivos disciplinares sem perda de alinhamento ou coordenadas.",
-    resumo:"Selecionar o vínculo de referência oficial (Topografia/Civil/Arquitetura) do projeto ativo.",
-    naoMexer:["Não modificar o código-fonte do comando na pasta compartilhada pyRevit.","Não deslocar manualmente os eixos após a cópia sincronizada."],
-    inputs:["Modelo base vinculado no arquivo Revit contendo os eixos (Grids) oficiais aprovados."],
-    alterar:["Selecionar o arquivo vinculado de referência oficial do projeto/trecho ativo."],
-    output:"Eixos (Grids) copiados e padronizados no modelo disciplinar ativo.", avisos:""
+    id: "AUT-DOC-02",
+    titulo: "Copiador de Grids entre Modelos",
+    categoria: "Documentação & Modelagem (pyRevit)",
+    status: "Ativo",
+    software: "Revit / pyRevit (Aba SYS > Modelagem)",
+    escopo: "Todos os projetos",
+    caminho: "https://systragroup.sharepoint.com/:f:/r/sites/ProjsistemasTIC-TIM-CRRC/Documents%20partages/General/5.%20Work%20in%20progress/BIM/pyRevit?d=w4b87c67a21b54accb1dc04a2a41b9836&csf=1&web=1&e=UFhCET",
+    descricao: "Ferramenta integrada na aba SYS (painel Modelagem) para replicar e sincronizar eixos (Grids) de referência entre modelos vinculados e arquivos disciplinares sem perda de alinhamento ou coordenadas.",
+    resumo: "Selecionar o vínculo de referência oficial (Topografia/Civil/Arquitetura) do projeto ativo.",
+    naoMexer: [
+      "Não modificar o código-fonte do comando na pasta compartilhada pyRevit.",
+      "Não deslocar manualmente os eixos após a cópia sincronizada."
+    ],
+    inputs: [
+      "Modelo base vinculado no arquivo Revit contendo os eixos (Grids) oficiais aprovados."
+    ],
+    alterar: [
+      "Selecionar o arquivo vinculado de referência oficial do projeto/trecho ativo."
+    ],
+    output: "Eixos (Grids) copiados e padronizados no modelo disciplinar ativo.",
+    avisos: ""
   },
   {
-    id:"AUT-DOC-03", titulo:"Preparador de Vista Navisworks",
-    categoria:"Documentação & Modelagem (pyRevit)", status:"Ativo",
-    software:"Revit / pyRevit (Aba SYS > Modelagem)", escopo:"Todos os projetos",
-    caminho:"https://systragroup.sharepoint.com/:f:/r/sites/ProjsistemasTIC-TIM-CRRC/Documents%20partages/General/5.%20Work%20in%20progress/BIM/pyRevit?d=w4b87c67a21b54accb1dc04a2a41b9836&csf=1&web=1&e=UFhCET",
-    descricao:"Ferramenta na aba SYS (painel Modelagem) que cria e configura automaticamente a vista 3D dedicada para exportação ao Navisworks, aplicando filtros de visibilidade e limpeza de elementos auxiliares não modelados.",
-    resumo:"Conferir se o padrão de nomenclatura da vista 3D e worksets/vínculos ocultos atende ao BEP do contrato.",
-    naoMexer:["Não alterar as regras padrão de ocultação de categorias auxiliares (linhas, eixos, vínculos) no script."],
-    inputs:["Modelo Revit disciplinar com categorias e vínculos carregados."],
-    alterar:["Verificar se o nome gerado da vista 3D e o estado de worksets específicos atendem ao BEP do projeto."],
-    output:"Vista 3D 'Navis' configurada e limpa, pronta para exportação NWC.", avisos:""
+    id: "AUT-DOC-03",
+    titulo: "Preparador de Vista Navisworks",
+    categoria: "Documentação & Modelagem (pyRevit)",
+    status: "Ativo",
+    software: "Revit / pyRevit (Aba SYS > Modelagem)",
+    escopo: "Todos os projetos",
+    caminho: "https://systragroup.sharepoint.com/:f:/r/sites/ProjsistemasTIC-TIM-CRRC/Documents%20partages/General/5.%20Work%20in%20progress/BIM/pyRevit?d=w4b87c67a21b54accb1dc04a2a41b9836&csf=1&web=1&e=UFhCET",
+    descricao: "Ferramenta na aba SYS (painel Modelagem) que cria e configura automaticamente a vista 3D dedicada para exportação ao Navisworks, aplicando filtros de visibilidade e limpeza de elementos auxiliares não modelados.",
+    resumo: "Conferir se o padrão de nomenclatura da vista 3D e worksets/vínculos ocultos atende ao BEP do contrato.",
+    naoMexer: [
+      "Não alterar as regras padrão de ocultação de categorias auxiliares (linhas, eixos, vínculos) no script."
+    ],
+    inputs: [
+      "Modelo Revit disciplinar com categorias e vínculos carregados."
+    ],
+    alterar: [
+      "Verificar se o nome gerado da vista 3D e o estado de worksets específicos atendem ao BEP do projeto."
+    ],
+    output: "Vista 3D 'Navis' configurada e limpa, pronta para exportação NWC.",
+    avisos: ""
   },
   {
-    id:"AUT-DOC-04", titulo:"Biblioteca e Gestor de Famílias TIC",
-    categoria:"Documentação & Modelagem (pyRevit)", status:"Ativo",
-    software:"Revit / pyRevit (Aba SYS > Verificação)", escopo:"Projeto TIC Trens / Sistemas",
-    caminho:"https://systragroup.sharepoint.com/:f:/r/sites/BIMSistemas/Documents%20partages/Geral/_TIME%20BIM/AUTOMA%C3%87%C3%95ES/pyRevit?d=w04491396f9f244a89f557b12ac9c6823&csf=1&web=1&e=QR9SKz",
-    descricao:"Acesso rápido direto pela aba SYS (painel Verificação) ao repositório padronizado de famílias de Sistemas do projeto TIC, garantindo o uso exclusivo de componentes homologados e evitando duplicidades.",
-    resumo:"Específico para o contrato TIC Trens (para outros contratos, consultar biblioteca equivalente na pasta do cliente).",
-    naoMexer:["Não salvar alterações diretamente nas famílias da biblioteca mestre sem aprovação da Coordenação BIM."],
-    inputs:["Conexão sincronizada com a pasta de rede/SharePoint do projeto TIC."],
-    alterar:["Ferramenta dedicada ao escopo TIC Trens; em outros contratos, utilizar a biblioteca específica definida no BEP."],
-    output:"Carregamento direto de famílias padronizadas e homologadas no projeto.", avisos:""
+    id: "AUT-DOC-04",
+    titulo: "Biblioteca e Gestor de Famílias TIC",
+    categoria: "Documentação & Modelagem (pyRevit)",
+    status: "Ativo",
+    software: "Revit / pyRevit (Aba SYS > Verificação)",
+    escopo: "Projeto TIC Trens / Sistemas",
+    caminho: "https://systragroup.sharepoint.com/:f:/r/sites/BIMSistemas/Documents%20partages/Geral/_TIME%20BIM/AUTOMA%C3%87%C3%95ES/pyRevit?d=w04491396f9f244a89f557b12ac9c6823&csf=1&web=1&e=QR9SKz",
+    descricao: "Acesso rápido direto pela aba SYS (painel Verificação) ao repositório padronizado de famílias de Sistemas do projeto TIC, garantindo o uso exclusivo de componentes homologados e evitando duplicidades.",
+    resumo: "Específico para o contrato TIC Trens (para outros contratos, consultar biblioteca equivalente na pasta do cliente).",
+    naoMexer: [
+      "Não salvar alterações diretamente nas famílias da biblioteca mestre sem aprovação da Coordenação BIM."
+    ],
+    inputs: [
+      "Conexão sincronizada com a pasta de rede/SharePoint do projeto TIC."
+    ],
+    alterar: [
+      "Ferramenta dedicada ao escopo TIC Trens; em outros contratos, utilizar a biblioteca específica definida no BEP."
+    ],
+    output: "Carregamento direto de famílias padronizadas e homologadas no projeto.",
+    avisos: ""
   },
   {
-    id:"AUT-CAT-01", titulo:"Preenchimento de Carimbos (iSYSTRA)",
-    categoria:"Catenária & iSYSTRA", status:"Ativo",
-    software:"Revit / Dynamo (iSYSTRA)", escopo:"Todos os projetos",
-    caminho:"https://systragroup.sharepoint.com/:u:/r/sites/ProjsistemasTIC-TIM-CRRC/Documents%20partages/General/5.%20Work%20in%20progress/BIM/Preenche_carimbo.dyn?d=w5b39878be80740b3aba7de9048029b16&csf=1&web=1&e=QmPa0I",
-    descricao:"Automação desenvolvida em conjunto com a equipe iSYSTRA para preenchimento em lote dos parâmetros de carimbo (Titleblock) das pranchas no Revit via Dynamo.",
-    resumo:"Selecionar a família de carimbo do cliente e configurar o mapeamento dos parâmetros compartilhados do contrato.",
-    naoMexer:["Não alterar os nós de leitura/escrita de parâmetros do grafo Dynamo.","Não modificar a estrutura da planilha de entrada."],
-    inputs:["Folhas (Sheets) criadas no Revit com a família de carimbo inserida.","Planilha/lista mestra de documentos (LD) com metadados de emissão, título e revisão."],
-    alterar:["Família de carimbo (Titleblock) padrão do cliente.","Mapeamento de nomes dos parâmetros compartilhados específicos do contrato."],
-    output:"Carimbos de todas as folhas preenchidos de forma padronizada e sem erros de digitação.", avisos:""
+    id: "AUT-CAT-01",
+    titulo: "Preenchimento de Carimbos (iSYSTRA)",
+    categoria: "Catenária & iSYSTRA",
+    status: "Ativo",
+    software: "Revit / Dynamo (iSYSTRA)",
+    escopo: "Todos os projetos",
+    caminho: "https://systragroup.sharepoint.com/:u:/r/sites/ProjsistemasTIC-TIM-CRRC/Documents%20partages/General/5.%20Work%20in%20progress/BIM/Preenche_carimbo.dyn?d=w5b39878be80740b3aba7de9048029b16&csf=1&web=1&e=QmPa0I",
+    descricao: "Automação desenvolvida em conjunto com a equipe iSYSTRA para preenchimento em lote dos parâmetros de carimbo (Titleblock) das pranchas no Revit via Dynamo.",
+    resumo: "Selecionar a família de carimbo do cliente e configurar o mapeamento dos parâmetros compartilhados do contrato.",
+    naoMexer: [
+      "Não alterar os nós de leitura/escrita de parâmetros do grafo Dynamo.",
+      "Não modificar a estrutura da planilha de entrada."
+    ],
+    inputs: [
+      "Folhas (Sheets) criadas no Revit com a família de carimbo inserida.",
+      "Planilha/lista mestra de documentos (LD) com metadados de emissão, título e revisão."
+    ],
+    alterar: [
+      "Família de carimbo (Titleblock) padrão do cliente.",
+      "Mapeamento de nomes dos parâmetros compartilhados específicos do contrato."
+    ],
+    output: "Carimbos de todas as folhas preenchidos de forma padronizada e sem erros de digitação.",
+    avisos: ""
   },
   {
-    id:"AUT-CAT-02", titulo:"Campo de Visão de Câmeras (iSYSTRA)",
-    categoria:"Catenária & iSYSTRA", status:"Ativo",
-    software:"Revit / Dynamo (iSYSTRA)", escopo:"Projetos de Telecom / CFTV",
-    caminho:"https://systragroup.sharepoint.com/:u:/r/sites/ProjsistemasTIC-TIM-CRRC/Documents%20partages/General/5.%20Work%20in%20progress/BIM/Campo_vis%C3%A3o_c%C3%A2mera.dyn?d=w3275e536906c43e3a573d6e28caa7b12&csf=1&web=1&e=FvRMiq",
-    descricao:"Gera e representa automaticamente o cone/campo de visão das câmeras de monitoramento (CFTV) no Revit via Dynamo para análise espacial de cobertura e identificação de pontos cegos.",
-    resumo:"Ajustar as especificações ópticas (distância focal / ângulo de abertura / alcance) das câmeras homologadas no projeto.",
-    naoMexer:["Não editar a geometria paramétrica de cálculo do cone de visão no script Dynamo."],
-    inputs:["Famílias de câmeras de CFTV posicionadas no modelo com parâmetros de altura, inclinação e orientação preenchidos."],
-    alterar:["Especificações ópticas (distância focal, ângulo horizontal/vertical e alcance máximo) conforme datasheet das câmeras do projeto."],
-    output:"Geometria/sólido translúcido de campo de visão vinculado a cada câmera no modelo 3D.", avisos:""
+    id: "AUT-CAT-02",
+    titulo: "Campo de Visão de Câmeras (iSYSTRA)",
+    categoria: "Catenária & iSYSTRA",
+    status: "Ativo",
+    software: "Revit / Dynamo (iSYSTRA)",
+    escopo: "Projetos de Telecom / CFTV",
+    caminho: "https://systragroup.sharepoint.com/:u:/r/sites/ProjsistemasTIC-TIM-CRRC/Documents%20partages/General/5.%20Work%20in%20progress/BIM/Campo_vis%C3%A3o_c%C3%A2mera.dyn?d=w3275e536906c43e3a573d6e28caa7b12&csf=1&web=1&e=FvRMiq",
+    descricao: "Gera e representa automaticamente o cone/campo de visão das câmeras de monitoramento (CFTV) no Revit via Dynamo para análise espacial de cobertura e identificação de pontos cegos.",
+    resumo: "Ajustar as especificações ópticas (distância focal / ângulo de abertura / alcance) das câmeras homologadas no projeto.",
+    naoMexer: [
+      "Não editar a geometria paramétrica de cálculo do cone de visão no script Dynamo."
+    ],
+    inputs: [
+      "Famílias de câmeras de CFTV posicionadas no modelo com parâmetros de altura, inclinação e orientação preenchidos."
+    ],
+    alterar: [
+      "Especificações ópticas (distância focal, ângulo horizontal/vertical e alcance máximo) conforme datasheet das câmeras do projeto."
+    ],
+    output: "Geometria/sólido translúcido de campo de visão vinculado a cada câmera no modelo 3D.",
+    avisos: ""
   },
   {
-    id:"AUT-CAT-03", titulo:"Pacote de Rede Aérea / Catenária (BIM 4 Catenary & Dynamo)",
-    categoria:"Catenária & iSYSTRA", status:"Ativo",
-    software:"Civil 3D / BIM 4 Catenary / Dynamo",
-    escopo:"Projetos Ferroviários (Catenária)",
-    caminho:"SYSTRA Brasil > BIM Sistemas > 01_PRODUCAO > iSYSTRA_Catenaria > AUT-CAT-03_Pacote_Rede_Aerea_Civil3D",
-    descricao:"Conjunto integrado de 4 rotinas para linha aérea de contato no Civil 3D: inserção de postes e triângulos via BIM 4 Catenary; modelagem dos fios via Dynamo; criação de seção transversal via BIM 4 Catenary; inserção de informações na seção via Dynamo.",
-    resumo:"Ajustar gabarito ferroviário, alturas de fio de contato/mensageiro, famílias de postes/triângulos e estaqueamento do trecho.",
-    naoMexer:["Não alterar os templates internos do BIM 4 Catenary nem os nós centrais dos grafos Dynamo de fiação e anotação."],
-    inputs:["Alinhamento ferroviário (eixo horizontal) e perfil longitudinal aprovados no Civil 3D.","Planilha de estaqueamento com locação dos postes e parâmetros geométricos de catenária."],
-    alterar:["Gabarito ferroviário e alturas nominais de fio de contato e cabo mensageiro do contrato.","Catálogo de famílias de postes e triângulos (cantilevers) e planilha de estaqueamento do trecho."],
-    output:"Modelo 3D completo de postes, triângulos, cabos de rede aérea e seções transversais anotadas automaticamente no Civil 3D.", avisos:""
+    id: "AUT-CAT-03",
+    titulo: "Pacote de Rede Aérea / Catenária (BIM 4 Catenary & Dynamo)",
+    categoria: "Catenária & iSYSTRA",
+    status: "Ativo",
+    software: "Civil 3D / BIM 4 Catenary / Dynamo",
+    escopo: "Projetos Ferroviários (Catenária)",
+    caminho: "SYSTRA Brasil > BIM Sistemas > 01_PRODUCAO > iSYSTRA_Catenaria > AUT-CAT-03_Pacote_Rede_Aerea_Civil3D",
+    descricao: "Conjunto integrado de 4 rotinas para linha aérea de contato no Civil 3D: inserção de postes e triângulos via BIM 4 Catenary; modelagem dos fios via Dynamo; criação de seção transversal via BIM 4 Catenary; inserção de informações na seção via Dynamo.",
+    resumo: "Ajustar gabarito ferroviário, alturas de fio de contato/mensageiro, famílias de postes/triângulos e estaqueamento do trecho.",
+    naoMexer: [
+      "Não alterar os templates internos do BIM 4 Catenary nem os nós centrais dos grafos Dynamo de fiação e anotação."
+    ],
+    inputs: [
+      "Alinhamento ferroviário (eixo horizontal) e perfil longitudinal aprovados no Civil 3D.",
+      "Planilha de estaqueamento com locação dos postes e parâmetros geométricos de catenária."
+    ],
+    alterar: [
+      "Gabarito ferroviário e alturas nominais de fio de contato e cabo mensageiro do contrato.",
+      "Catálogo de famílias de postes e triângulos (cantilevers) e planilha de estaqueamento do trecho."
+    ],
+    output: "Modelo 3D completo de postes, triângulos, cabos de rede aérea e seções transversais anotadas automaticamente no Civil 3D.",
+    avisos: ""
   }
 ];
 
 const coresCategoria = {
-  "Baixa Tensão":{fundo:"#FFF7ED",texto:"#9A3412",borda:"#FED7AA"},
-  "Qualidade & Federação":{fundo:"#F0FDF4",texto:"#166534",borda:"#BBF7D0"},
-  "Documentação & Modelagem (pyRevit)":{fundo:"#EFF6FF",texto:"#1E40AF",borda:"#BFDBFE"},
-  "Catenária & iSYSTRA":{fundo:"#FDF4FF",texto:"#6B21A8",borda:"#E9D5FF"}
+  "Baixa Tensão": { fundo: "#FFF7ED", texto: "#9A3412", borda: "#FED7AA" },
+  "Qualidade & Federação": { fundo: "#F0FDF4", texto: "#166534", borda: "#BBF7D0" },
+  "Documentação & Modelagem (pyRevit)": { fundo: "#EFF6FF", texto: "#1E40AF", borda: "#BFDBFE" },
+  "Catenária & iSYSTRA": { fundo: "#FDF4FF", texto: "#6B21A8", borda: "#E9D5FF" }
 };
 
 function escapeHTML(valor) {
   return String(valor).replace(/[&<>"']/g, caractere => ({
-    "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
   })[caractere]);
 }
 
 function normalizar(texto) {
-  return String(texto).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+  return String(texto)
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase();
 }
 
 function listaHTML(itens) {
-  return `<ul>${itens.map(item=>`<li>${escapeHTML(item)}</li>`).join("")}</ul>`;
+  return `<ul>${itens.map(item => `<li>${escapeHTML(item)}</li>`).join("")}</ul>`;
 }
 
 function caminhoEhLink(caminho) {
@@ -642,55 +1031,89 @@ function caminhoEhLink(caminho) {
 }
 
 function renderizar() {
-  const busca=document.getElementById("search").value.trim();
-  const categoria=document.getElementById("category").value;
-  const status=document.getElementById("statusFilter").value;
-  const termo=normalizar(busca);
+  const busca = document.getElementById("search").value.trim();
+  const categoria = document.getElementById("category").value;
+  const status = document.getElementById("statusFilter").value;
+  const termo = normalizar(busca);
 
-  const filtradas=automacoes.filter(item=>{
-    const correspondeCategoria=categoria==="Todas"||item.categoria===categoria;
-    const correspondeStatus=status==="Todos"||item.status===status;
-    const textoBusca=normalizar([
-      item.id,item.titulo,item.categoria,item.software,
-      item.descricao,item.resumo,item.escopo
+  const filtradas = automacoes.filter(item => {
+    const correspondeCategoria =
+      categoria === "Todas" || item.categoria === categoria;
+
+    const correspondeStatus =
+      status === "Todos" || item.status === status;
+
+    const textoBusca = normalizar([
+      item.id,
+      item.titulo,
+      item.categoria,
+      item.software,
+      item.descricao,
+      item.resumo,
+      item.escopo
     ].join(" "));
-    return correspondeCategoria&&correspondeStatus&&(!termo||textoBusca.includes(termo));
+
+    return correspondeCategoria &&
+      correspondeStatus &&
+      (!termo || textoBusca.includes(termo));
   });
 
-  document.getElementById("total").textContent=filtradas.length;
-  document.getElementById("active").textContent=filtradas.filter(i=>i.status==="Ativo").length;
-  document.getElementById("development").textContent=filtradas.filter(i=>i.status==="Em Desenvolvimento").length;
-  document.getElementById("fronts").textContent=new Set(filtradas.map(i=>i.categoria)).size;
+  document.getElementById("total").textContent = filtradas.length;
+  document.getElementById("active").textContent =
+    filtradas.filter(item => item.status === "Ativo").length;
+  document.getElementById("development").textContent =
+    filtradas.filter(item => item.status === "Em Desenvolvimento").length;
+  document.getElementById("fronts").textContent =
+    new Set(filtradas.map(item => item.categoria)).size;
 
-  const filtros=[];
-  if(busca) filtros.push(`🔍 "${escapeHTML(busca)}"`);
-  if(categoria!=="Todas") filtros.push(`📂 ${escapeHTML(categoria)}`);
-  if(status!=="Todos") filtros.push(`🏷️ ${escapeHTML(status)}`);
+  const filtros = [];
+  if (busca) filtros.push(`🔍 "${escapeHTML(busca)}"`);
+  if (categoria !== "Todas") filtros.push(`📂 ${escapeHTML(categoria)}`);
+  if (status !== "Todos") filtros.push(`🏷️ ${escapeHTML(status)}`);
 
-  document.getElementById("filterInfo").innerHTML=
-    `${filtros.length?filtros.join(" · "):"Mostrando todas as automações"} — `+
+  document.getElementById("filterInfo").innerHTML =
+    `${filtros.length ? filtros.join(" · ") : "Mostrando todas as automações"} — ` +
     `<strong>${filtradas.length}</strong> automação(ões) encontrada(s)`;
 
-  const cards=document.getElementById("cards");
+  const cards = document.getElementById("cards");
 
-  if(!filtradas.length) {
-    cards.innerHTML=`<div class="empty"><strong>Nenhuma automação encontrada</strong>
-      <p>Tente limpar os filtros ou buscar por outro termo, como NBR, pyRevit ou Navisworks.</p></div>`;
+  if (!filtradas.length) {
+    cards.innerHTML = `
+      <div class="empty">
+        <strong>Nenhuma automação encontrada</strong>
+        <p>Tente limpar os filtros ou buscar por outro termo, como NBR, pyRevit ou Navisworks.</p>
+      </div>`;
     return;
   }
 
-  cards.innerHTML=filtradas.map(item=>{
-    const cor=coresCategoria[item.categoria];
-    const statusClass=item.status==="Ativo"?"ativo":"dev";
-    const aviso=item.avisos?`<div class="warning">⚠️ ${escapeHTML(item.avisos)}</div>`:"";
+  cards.innerHTML = filtradas.map(item => {
+    const cor = coresCategoria[item.categoria];
+    const statusClass = item.status === "Ativo" ? "ativo" : "dev";
+    const temLink = caminhoEhLink(item.caminho);
 
-    const caminhoDetalhe=caminhoEhLink(item.caminho)
-      ? `<a class="path-link" href="${escapeHTML(item.caminho)}" target="_blank" rel="noopener noreferrer">↗ Abrir caminho no SharePoint</a>`
+    const aviso = item.avisos
+      ? `<div class="warning">⚠️ ${escapeHTML(item.avisos)}</div>`
+      : "";
+
+    const caminhoDetalhe = temLink
+      ? `<a class="path-link"
+            href="${escapeHTML(item.caminho)}"
+            target="_blank"
+            rel="noopener noreferrer">
+            ↗ Abrir caminho no SharePoint
+         </a>`
       : `<div class="path">${escapeHTML(item.caminho)}</div>`;
 
-    const botaoCaminho=caminhoEhLink(item.caminho)
-      ? `<a class="action btn-copy" href="${escapeHTML(item.caminho)}" target="_blank" rel="noopener noreferrer">↗ Abrir no SharePoint</a>`
-      : `<button class="action btn-copy" data-copy="${escapeHTML(item.id)}" title="Copiar caminho">▢ Copiar caminho</button>`;
+    const botaoCaminho = temLink
+      ? `<a class="action btn-link"
+            href="${escapeHTML(item.caminho)}"
+            target="_blank"
+            rel="noopener noreferrer">
+            ↗ Abrir no SharePoint
+         </a>`
+      : `<span class="action btn-disabled" aria-disabled="true">
+           Link web não cadastrado
+         </span>`;
 
     return `
       <article class="card">
@@ -698,39 +1121,49 @@ function renderizar() {
           <span class="id">${escapeHTML(item.id)}</span>
           <span class="status ${statusClass}">${escapeHTML(item.status)}</span>
         </div>
+
         <div class="card-body">
           <div class="meta">
-            <span class="category" style="background:${cor.fundo};color:${cor.texto};border-color:${cor.borda}">
+            <span class="category"
+              style="background:${cor.fundo};color:${cor.texto};border-color:${cor.borda}">
               ${escapeHTML(item.categoria)}
             </span>
             <span class="software">${escapeHTML(item.software)}</span>
           </div>
+
           <h2>${escapeHTML(item.titulo)}</h2>
           <p class="scope">▰ Atende: ${escapeHTML(item.escopo)}</p>
           <p class="description">${escapeHTML(item.descricao)}</p>
+
           <div class="adjustment">
-            <strong>✏️ O que ajustar por projeto:</strong>${escapeHTML(item.resumo)}
+            <strong>✏️ O que ajustar por projeto:</strong>
+            ${escapeHTML(item.resumo)}
           </div>
         </div>
 
         <div class="details" id="detail-${escapeHTML(item.id)}" hidden>
           <hr>
+
           <section class="detail-block locked">
             <h3>🔒 1. O que NÃO mexer (Core Travado)</h3>
             ${caminhoDetalhe}
             ${listaHTML(item.naoMexer)}
           </section>
+
           <section class="detail-block inputs">
             <h3>📋 2. Inputs obrigatórios &amp; pré-requisitos</h3>
             ${listaHTML(item.inputs)}
           </section>
+
           <section class="detail-block changes">
             <h3>✏️ 3. O que alterar por projeto</h3>
             ${listaHTML(item.alterar)}
           </section>
+
           <section class="detail-block output">
             <h3>✅ 4. Resultado esperado (Output)</h3>
-            <p>${escapeHTML(item.output)}</p>${aviso}
+            <p>${escapeHTML(item.output)}</p>
+            ${aviso}
           </section>
         </div>
 
@@ -744,56 +1177,37 @@ function renderizar() {
   }).join("");
 }
 
-document.getElementById("search").addEventListener("input",renderizar);
-document.getElementById("category").addEventListener("change",renderizar);
-document.getElementById("statusFilter").addEventListener("change",renderizar);
+document.getElementById("search").addEventListener("input", renderizar);
+document.getElementById("category").addEventListener("change", renderizar);
+document.getElementById("statusFilter").addEventListener("change", renderizar);
 
-document.getElementById("cards").addEventListener("click",evento=>{
-  const botaoDetalhe=evento.target.closest("[data-toggle]");
-  const botaoCopia=evento.target.closest("[data-copy]");
+document.getElementById("cards").addEventListener("click", evento => {
+  const botaoDetalhe = evento.target.closest("[data-toggle]");
+  if (!botaoDetalhe) return;
 
-  if(botaoDetalhe) {
-    const detalhe=document.getElementById(`detail-${botaoDetalhe.dataset.toggle}`);
-    detalhe.hidden=!detalhe.hidden;
-    botaoDetalhe.textContent=detalhe.hidden
-      ?"Ver Ficha Técnica & Inputs"
-      :"Fechar Ficha Técnica";
-  }
+  const detalhe = document.getElementById(
+    `detail-${botaoDetalhe.dataset.toggle}`
+  );
 
-  if(botaoCopia) {
-    const item=automacoes.find(a=>a.id===botaoCopia.dataset.copy);
-    if(item) copiarTexto(item.caminho);
-  }
+  detalhe.hidden = !detalhe.hidden;
+  botaoDetalhe.textContent = detalhe.hidden
+    ? "Ver Ficha Técnica & Inputs"
+    : "Fechar Ficha Técnica";
 });
 
-document.querySelectorAll(".tab").forEach(botao=>{
-  botao.addEventListener("click",()=>{
-    document.querySelectorAll(".tab").forEach(tab=>tab.classList.remove("active"));
+document.querySelectorAll(".tab").forEach(botao => {
+  botao.addEventListener("click", () => {
+    document.querySelectorAll(".tab").forEach(tab => {
+      tab.classList.remove("active");
+    });
+
     botao.classList.add("active");
-    document.querySelectorAll(".view").forEach(view=>{
-      view.hidden=view.id!==botao.dataset.view;
+
+    document.querySelectorAll(".view").forEach(view => {
+      view.hidden = view.id !== botao.dataset.view;
     });
   });
 });
-
-async function copiarTexto(texto) {
-  try {
-    await navigator.clipboard.writeText(texto);
-  } catch {
-    const campo=document.createElement("textarea");
-    campo.value=texto;
-    campo.style.position="fixed";
-    campo.style.opacity="0";
-    document.body.appendChild(campo);
-    campo.select();
-    document.execCommand("copy");
-    campo.remove();
-  }
-
-  const toast=document.getElementById("toast");
-  toast.classList.add("show");
-  setTimeout(()=>toast.classList.remove("show"),2600);
-}
 
 renderizar();
 </script>
