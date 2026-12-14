@@ -637,7 +637,7 @@ const automacoes = [
     descricao: "Distribui luminárias automaticamente em ambientes conforme critérios iluminotécnicos estabelecidos pela norma NBR ISO/CIE 8995-1.",
     resumo: "Ajustar tabela de iluminância (lux) conforme memorial descritivo/norma do contrato e selecionar as famílias de luminárias aprovadas.",
     naoMexer: [
-      "Não abrir o grafo no Dynamo Editor para alterar os nós de cálculo geométrico da malha.",
+      "Não abrir o código fonte.",
       "Não alterar a lógica interna de atendimento à NBR ISO/CIE 8995-1."
     ],
     inputs: [
@@ -663,8 +663,7 @@ const automacoes = [
     descricao: "Calcula e representa graficamente a malha de área iluminada pelas luminárias posicionadas no ambiente, considerando obstáculos físicos a partir dos arquivos fotométricos IES do fabricante.",
     resumo: "Informar o diretório dos arquivos .IES dos fabricantes homologados no contrato e definir a altura do plano de trabalho.",
     naoMexer: [
-      "Não editar o algoritmo Python de leitura fotométrica IES e detecção de obstrução 3D.",
-      "Não modificar os estilos de linha/preenchimento padrão da grade isolux."
+      "Não editar o algoritmo Python de leitura fotométrica IES e detecção de obstrução 3D."
     ],
     inputs: [
       "Luminárias já posicionadas no ambiente.",
@@ -689,10 +688,10 @@ const automacoes = [
     descricao: "Realiza a distribuição automática de tomadas ao longo do perímetro dos ambientes conforme critérios da norma NBR 5410, com interface dedicada para edição manual individual de parâmetros elétricos.",
     resumo: "Configurar na janela 'Dados elétricos por instância' a Tensão (127V/220V), Nº de fases, Potência Aparente (VA) e Fator de potência.",
     naoMexer: [
-      "Não alterar as regras de espaçamento perimetral da NBR 5410 codificadas no script.",
-      "Não renomear os parâmetros compartilhados elétricos das famílias de tomadas."
+      "Não alterar as regras de espaçamento perimetral da NBR 5410 codificadas no script."
     ],
     inputs: [
+      "Configurações elétricas já estabelecidas no modelo (ex: Definição de tensão, Sistema de distribuição)",
       "Ambientes (Rooms) com perímetro e área calculados (ex.: Bilheteria, Salas Técnicas).",
       "Famílias de tomadas (2P+T) carregadas no modelo Revit.",
       "Definição de uso/classificação do ambiente."
@@ -745,6 +744,7 @@ const automacoes = [
       "Não modificar os tipos de sistema de fiação base do template."
     ],
     inputs: [
+      "Configurações elétricas já estabelecidas no modelo (ex: Definição de tensão, Sistema de distribuição)",
       "Circuitos elétricos criados no Revit e associados ao respectivo painel/rack.",
       "Malha híbrida de conduítes e eletrocalhas/bandejas conectada sem desconexões."
     ],
