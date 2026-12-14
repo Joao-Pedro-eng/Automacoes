@@ -946,28 +946,7 @@ const automacoes = [
     output: "Carimbos de todas as folhas preenchidos de forma padronizada e sem erros de digitação.",
     avisos: ""
   },
-  {
-    id: "AUT-TEL-01",
-    titulo: "Campo de Visão de Câmeras",
-    categoria: "Telecom",
-    status: "Ativo",
-    software: "Revit",
-    escopo: "Projetos de Telecom / CFTV",
-    caminho: "https://systragroup.sharepoint.com/:f:/r/sites/BIMSistemas/Documents%20partages/Geral/Automa%C3%A7%C3%B5es/Dynamos?d=w8cc55d2e58e241a8b230c295701c6acf&csf=1&web=1&e=1vcxQY",
-    descricao: "Gera e representa automaticamente o cone/campo de visão das câmeras de monitoramento (CFTV) no Revit via Dynamo para análise espacial de cobertura e identificação de pontos cegos.",
-    resumo: "Ajustar as especificações ópticas (distância focal / ângulo de abertura / alcance) das câmeras homologadas no projeto.",
-    naoMexer: [
-      "Não editar a geometria paramétrica de cálculo do cone de visão no script Dynamo."
-    ],
-    inputs: [
-      "Famílias de câmeras de CFTV posicionadas no modelo com parâmetros de altura, inclinação e orientação preenchidos."
-    ],
-    alterar: [
-      "Especificações ópticas (distância focal, ângulo horizontal/vertical e alcance máximo) conforme datasheet das câmeras do projeto."
-    ],
-    output: "Geometria/sólido translúcido de campo de visão vinculado a cada câmera no modelo 3D.",
-    avisos: ""
-  },
+  
   {
     id: "AUT-CAT-02",
     titulo: "Pacote de Rede Aérea / Catenária (BIM 4 Catenary & Dynamo)",
@@ -991,7 +970,29 @@ const automacoes = [
     ],
     output: "Modelo 3D completo de postes, triângulos, cabos de rede aérea e seções transversais anotadas automaticamente no Civil 3D.",
     avisos: ""
-  }
+  },
+  {
+    id: "AUT-TEL-01",
+    titulo: "Campo de Visão de Câmeras",
+    categoria: "Telecom",
+    status: "Ativo",
+    software: "Revit",
+    escopo: "Projetos de Telecom / CFTV",
+    caminho: "https://systragroup.sharepoint.com/:f:/r/sites/BIMSistemas/Documents%20partages/Geral/Automa%C3%A7%C3%B5es/Dynamos?d=w8cc55d2e58e241a8b230c295701c6acf&csf=1&web=1&e=1vcxQY",
+    descricao: "Gera e representa automaticamente o cone/campo de visão das câmeras de monitoramento (CFTV) no Revit via Dynamo para análise espacial de cobertura e identificação de pontos cegos.",
+    resumo: "Ajustar as especificações ópticas (distância focal / ângulo de abertura / alcance) das câmeras homologadas no projeto.",
+    naoMexer: [
+      "Não editar a geometria paramétrica de cálculo do cone de visão no script Dynamo."
+    ],
+    inputs: [
+      "Famílias de câmeras de CFTV posicionadas no modelo com parâmetros de altura, inclinação e orientação preenchidos."
+    ],
+    alterar: [
+      "Especificações ópticas (distância focal, ângulo horizontal/vertical e alcance máximo) conforme datasheet das câmeras do projeto."
+    ],
+    output: "Geometria/sólido translúcido de campo de visão vinculado a cada câmera no modelo 3D.",
+    avisos: ""
+  },
 ];
 
 const coresCategoria = {
